@@ -395,101 +395,102 @@ const sndWrong   = new Audio("wrong.mp3");
 let muted = false;
 
 /* ============================================================
-   DỮ LIỆU CÂU HỎI — đúng 15 câu trắc nghiệm A–D (4 đáp án, 1 đáp án đúng)
-   t: 'mc' · r: mã vòng · lv: easy | med | hard
-   o: danh sách 4 đáp án · a: chỉ số đáp án đúng (trong o)
+   DỮ LIỆU CÂU HỎI — đúng 15 câu trắc nghiệm A–D + 5 câu Đúng/Sai
+   t: 'mc' | 'tf' · r: mã vòng · lv: easy | med | hard
+   mc: o = 4 đáp án, a = chỉ số đáp án đúng trong o
+   tf: a = 0 (ĐÚNG) | 1 (SAI); tên riêng dùng gốc quốc tế, không phiên âm
    ============================================================ */
 const BANK = [
   /* ================= ROUND 1 · WARM UP (4 câu dễ) ================= */
   { t:"mc", r:"r1", topic:"VHNT", lv:"easy",
-    q:"Ai là tác giả của kiệt tác Thần khúc?",
-    o:["Đan-tê A-li-ghê-ri","Phran-xít-xcô Pê-trác-ca","Giô-van-ni Bô-ca-xô","Mi-quen đơ Xéc-van-tét"], a:0,
-    e:"Thần khúc là kiệt tác của nhà văn Ý Đan-tê A-li-ghê-ri, mở đầu cho văn học Phục hưng." },
+    q:"Phong trào Văn hóa Phục hưng diễn ra chủ yếu trong khoảng thời gian nào?",
+    o:["Thế kỉ X–XIII","Thế kỉ XIV–XVII","Thế kỉ XVIII–XIX","Thế kỉ V–X"], a:1,
+    e:"Phong trào Văn hóa Phục hưng diễn ra chủ yếu từ thế kỉ XIV đến thế kỉ XVII, bắt đầu ở nước Ý rồi lan rộng khắp Tây Âu." },
   { t:"mc", r:"r1", topic:"VHNT", lv:"easy",
-    q:"Nàng Mô-na Li-sa và Bữa tiệc cuối cùng là hai bức tranh nổi tiếng của ai?",
-    o:["Lê-ô-na đơ Vanh-xi","Mi-ken-lăng-giơ","Ra-pha-en","Phran-xít Bê-cơn"], a:0,
-    e:"Lê-ô-na đơ Vanh-xi là danh họa đa tài của Phục hưng, tác giả Nàng Mô-na Li-sa và Bữa tiệc cuối cùng." },
+    q:"Phong trào Văn hóa Phục hưng ở Tây Âu dựa trên cơ sở phục hưng những giá trị của nền văn minh nào?",
+    o:["Ai Cập cổ đại","Trung Hoa cổ đại","Hy Lạp – La Mã cổ đại","Ấn Độ cổ đại"], a:2,
+    e:"Các học giả và nghệ sĩ Phục hưng kế thừa, tôn vinh các giá trị văn hóa, triết học và nghệ thuật của Hy Lạp – La Mã cổ đại." },
+  { t:"mc", r:"r1", topic:"VHNT", lv:"easy",
+    q:"Ai là tác giả của tác phẩm The Divine Comedy (Thần khúc)?",
+    o:["Dante Alighieri","Francesco Petrarca","Giovanni Boccaccio","William Shakespeare"], a:0,
+    e:"The Divine Comedy (Thần khúc) là kiệt tác của nhà văn Ý Dante Alighieri, mở đầu cho văn học Phục hưng." },
   { t:"mc", r:"r1", topic:"KHKT", lv:"easy",
-    q:"Thuyết Nhật tâm (Mặt Trời là trung tâm của hệ Mặt Trời) do nhà khoa học nào đề xuất?",
-    o:["Ni-cô-lai Cô-péc-ních","Giô-đa-nô Bru-nô","Ga-li-lê-ô Ga-li-lê","Đê-các-tơ"], a:0,
-    e:"Cô-péc-ních người Ba Lan là người đưa ra thuyết Nhật tâm, thách thức quan điểm Địa tâm lâu nay của Giáo hội." },
-  { t:"mc", r:"r1", topic:"TUTUONG", lv:"easy",
-    q:"Đại biểu tiêu biểu của triết học duy vật ở nước Anh thời Phục hưng là ai?",
-    o:["Phran-xít Bê-cơn","Đê-các-tơ","Giô-đa-nô Bru-nô","Mi-ken-lăng-giơ"], a:0,
-    e:"Bê-cơn là triết gia duy vật người Anh, đề cao thực nghiệm và quan sát trong nhận thức." },
+    q:"Nicolaus Copernicus nổi tiếng với thành tựu khoa học nào?",
+    o:["Thuyết tiến hóa","Thuyết Nhật tâm","Định luật vạn vật hấp dẫn","Thuyết tương đối"], a:1,
+    e:"Nicolaus Copernicus người Ba Lan đề xuất thuyết Nhật tâm, cho rằng Mặt Trời là trung tâm của hệ Mặt Trời, thách thức thuyết Địa tâm lâu nay." },
 
   /* ================= ROUND 2 · KNOWLEDGE (4 câu trung bình) ================= */
   { t:"mc", r:"r2", topic:"VHNT", lv:"med",
-    q:"Tập truyện Mười ngày (Decameron) gắn với tên tuổi của tác giả nào?",
-    o:["Giô-van-ni Bô-ca-xô","Đan-tê A-li-ghê-ri","Phran-xít-xcô Pê-trác-ca","Ra-pha-en"], a:0,
-    e:"Bô-ca-xô người Ý là tác giả Mười ngày, thể loại truyện ngắn tiêu biểu của văn học Phục hưng." },
+    q:"Tác phẩm The Decameron (Mười ngày) gắn liền với nhà văn nào?",
+    o:["François Rabelais","Giovanni Boccaccio","Miguel de Cervantes","Dante Alighieri"], a:1,
+    e:"The Decameron (Mười ngày) của Giovanni Boccaccio là tập truyện ngắn tiêu biểu của văn học Phục hưng nước Ý." },
+  { t:"mc", r:"r2", topic:"VHNT", lv:"med",
+    q:"Ai là tác giả của Gargantua and Pantagruel?",
+    o:["François Rabelais","William Shakespeare","Francesco Petrarca","Miguel de Cervantes"], a:0,
+    e:"Gargantua and Pantagruel là tiểu thuyết trào phúng của nhà văn Pháp François Rabelais." },
+  { t:"mc", r:"r2", topic:"VHNT", lv:"med",
+    q:"Tác phẩm Don Quixote được sáng tác bởi ai?",
+    o:["Giovanni Boccaccio","Dante Alighieri","Miguel de Cervantes","William Shakespeare"], a:2,
+    e:"Don Quixote của nhà văn Tây Ban Nha Miguel de Cervantes là tiểu thuyết kinh điển của văn học Phục hưng." },
   { t:"mc", r:"r2", topic:"KHKT", lv:"med",
-    q:"Giô-đa-nô Bru-nô có quan điểm nổi bật nào về vũ trụ?",
-    o:["Vũ trụ vô tận và chứa vô số thiên thể","Trái Đất là trung tâm của vũ trụ","Vũ trụ chỉ giới hạn trong Thái Dương hệ","Mặt Trời không bao giờ thay đổi vị trí"], a:0,
-    e:"Bru-nô chủ trương vũ trụ vô tận, có vô số thiên thể quay quanh những Mặt Trời khác nhau." },
-  { t:"mc", r:"r2", topic:"TUTUONG", lv:"med",
-    q:"Tư tưởng Phục hưng phê phán điều gì trong xã hội thời bấy giờ?",
-    o:["Sự lũng đoạn của Giáo hội và chế độ phong kiến lỗi thời","Việc các thương nhân buôn bán trao đổi","Việc phát triển khoa học tự nhiên","Các cuộc hàng hải khám phá đất mới"], a:0,
-    e:"Các triết gia Phục hưng phản đối quyền lực tuyệt đối của Giáo hội và các thiết chế phong kiến cũ kĩ." },
-  { t:"mc", r:"r2", topic:"YNGHIA", lv:"easy",
-    q:"Văn hóa Phục hưng có tác động lớn như thế nào đến châu Âu?",
-    o:["Mở đường cho văn minh Tây Âu phát triển","Làm đình trệ khoa học kĩ thuật","Giữ nguyên trật tự phong kiến cũ kĩ","Chấm dứt mọi trao đổi văn hóa"], a:0,
-    e:"Các thành tựu Phục hưng tạo nền tảng tư tưởng và tri thức cho bước phát triển của văn minh Tây Âu sau này." },
+    q:"Giordano Bruno gắn liền với quan điểm nào về vũ trụ?",
+    o:["Vũ trụ hữu hạn và Trái Đất là trung tâm","Vũ trụ vô tận và có vô số thế giới","Mặt Trăng là trung tâm của vũ trụ","Mặt Trời quay quanh Trái Đất"], a:1,
+    e:"Giordano Bruno chủ trương vũ trụ vô tận, chứa vô số thế giới (thiên thể) quay quanh những Mặt Trời khác nhau." },
 
   /* ================= ROUND 3 · CHALLENGE (4 câu) ================= */
-  { t:"mc", r:"r3", topic:"TUTUONG", lv:"easy",
-    q:"Triết gia duy vật nổi tiếng của nước Pháp thời Phục hưng là ai?",
-    o:["Đê-các-tơ","Phran-xít Bê-cơn","Ni-cô-lai Cô-péc-ních","U-li-am Sếch-xpia"], a:0,
-    e:"Đê-các-tơ là triết gia người Pháp, đặt nền móng cho tư duy lý luận duy vật thời kì Phục hưng." },
+  { t:"mc", r:"r3", topic:"VHNT", lv:"med",
+    q:"Những vở kịch Hamlet, Othello và Romeo and Juliet là tác phẩm của ai?",
+    o:["Miguel de Cervantes","William Shakespeare","François Rabelais","Francesco Petrarca"], a:1,
+    e:"Hamlet, Othello và Romeo and Juliet là những bi kịch kiệt tác của nhà soạn kịch người Anh William Shakespeare." },
+  { t:"mc", r:"r3", topic:"VHNT", lv:"med",
+    q:"Hai tác phẩm Mona Lisa và The Last Supper gắn liền với danh họa nào?",
+    o:["Raphael","Michelangelo","Leonardo da Vinci","Donatello"], a:2,
+    e:"Leonardo da Vinci là danh họa đa tài của Phục hưng Ý, tác giả bức tranh Mona Lisa và bích họa The Last Supper." },
+  { t:"mc", r:"r3", topic:"VHNT", lv:"hard",
+    q:"Hai tác phẩm điêu khắc David và Pietà là những kiệt tác của ai?",
+    o:["Raphael","Michelangelo","Leonardo da Vinci","Nicolaus Copernicus"], a:1,
+    e:"Michelangelo là danh họa – nhà điêu khắc người Ý; David và Pietà là những kiệt tác điêu khắc của ông." },
   { t:"mc", r:"r3", topic:"KHKT", lv:"hard",
-    q:"Phát biểu nào đúng về thuyết Nhật tâm của Ni-cô-lai Cô-péc-ních?",
-    o:["Cho Trái Đất quay quanh Mặt Trời, còn Mặt Trời là trung tâm của hệ Mặt Trời","Cho Trái Đất đứng yên làm trung tâm vũ trụ","Cho Mặt Trời quay quanh Trái Đất","Cho các hành tinh không hề chuyển động"], a:0,
-    e:"Thuyết Nhật tâm khẳng định Trái Đất và các hành tinh quay quanh Mặt Trời, trái với thuyết Địa tâm được Giáo hội duy trì." },
-  { t:"mc", r:"r3", topic:"TUTUONG", lv:"hard",
-    q:"Phát biểu nào phản ánh đúng tinh thần tư tưởng Phục hưng?",
-    o:["Lấy con người làm trung tâm, đề cao quyền tự do và năng lực sáng tạo của con người","Cho con người chỉ có giá trị khi tuân theo giáo điều tôn giáo","Ủng hộ mọi đặc quyền của tầng lớp phong kiến","Khẳng định mọi tri thức đều bắt nguồn từ thiên ý"], a:0,
-    e:"Nhân văn (humanism) Phục hưng tôn vinh con người, đối lập với quan điểm coi trọng thần thánh và giáo điều." },
-  { t:"mc", r:"r3", topic:"YNGHIA", lv:"med",
-    q:"Văn hóa Phục hưng là cuộc đấu tranh của giai cấp nào chống chế độ cũ?",
-    o:["Giai cấp tư sản chống chế độ phong kiến lỗi thời","Giai cấp nông nô chống giai cấp tư sản","Giới giáo sĩ chống giới thương nhân","Quý tộc phong kiến chống công dân thành thị"], a:0,
-    e:"Đây là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống chế độ phong kiến." },
+    q:"Galileo Galilei có đóng góp nổi bật nào trong lĩnh vực thiên văn học?",
+    o:["Đề xuất thuyết Nhật tâm đầu tiên","Cải tiến và sử dụng kính thiên văn để quan sát bầu trời","Phát hiện ra định luật vạn vật hấp dẫn","Phát minh ra máy hơi nước"], a:1,
+    e:"Galileo Galilei cải tiến kính thiên văn, quan sát các thiên thể và cung cấp bằng chứng thực nghiệm ủng hộ thuyết Nhật tâm." },
 
   /* ================= ROUND 4 · FINAL (3 câu khó, nhân vật t4.png) ================= */
   { t:"mc", r:"final", topic:"VHNT", lv:"hard",
-    q:"Đặc điểm tiêu biểu của kiến trúc Phục hưng là gì?",
-    o:["Chú trọng hình học, tính đối xứng và tỉ lệ hài hòa","Mái vòm nhọn cao và cửa sổ kính màu rực rỡ","Chỉ dùng vật liệu gỗ thô sơ","Trang trí phức tạp, không tuân theo quy luật"], a:0,
-    e:"Kiến trúc Phục hưng kế thừa nguyên tắc Hy Lạp – La Mã cổ đại về hình học, đối xứng, tỉ lệ; tiêu biểu là Vương cung Thánh đường Thánh Phê-rô." },
-  { t:"mc", r:"final", topic:"KHKT", lv:"hard",
-    q:"Đâu là đóng góp đúng của Ga-li-lê-ô Ga-li-lê?",
-    o:["Chế tạo và dùng kính thiên văn quan sát thiên văn, củng cố thuyết Nhật tâm","Đề xuất quan điểm về vũ trụ vô tận, vô số thiên thể","Sáng tác những vở bi kịch nổi tiếng","Xây dựng hệ thống triết học duy vật ở nước Anh"], a:0,
-    e:"Những quan sát bằng kính thiên văn của Ga-li-lê-ô đã cung cấp bằng chứng thực nghiệm ủng hộ thuyết của Cô-péc-ních." },
+    q:"Bức bích họa The School of Athens là tác phẩm của ai?",
+    o:["Raphael","Michelangelo","Leonardo da Vinci","Galileo Galilei"], a:0,
+    e:"Bức bích họa The School of Athens (Trường học Athens) là tác phẩm của Raphael, hiện được trưng bày tại Vatican." },
+  { t:"mc", r:"final", topic:"VHNT", lv:"hard",
+    q:"Đặc điểm nổi bật của kiến trúc Phục hưng là gì?",
+    o:["Chú trọng hình học, tính đối xứng và tỉ lệ","Chỉ sử dụng các hình thức trang trí cầu kỳ","Không quan tâm đến tỉ lệ công trình","Hoàn toàn loại bỏ những yếu tố kiến trúc cổ điển"], a:0,
+    e:"Kiến trúc Phục hưng kế thừa nguyên tắc Hy Lạp – La Mã cổ đại về hình học, đối xứng và tỉ lệ hài hòa, khác với kiến trúc Gothic nhấn mạnh chiều cao." },
   { t:"mc", r:"final", topic:"YNGHIA", lv:"hard",
-    q:"Phát biểu nào thể hiện đúng ý nghĩa lịch sử của Phục hưng?",
-    o:["Là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống chế độ phong kiến lỗi thời","Là phong trào duy trì địa vị độc tôn của Giáo hội","Là cuộc chiến tranh vũ trang đầu tiên giữa các quốc gia châu Âu","Là cuộc cải cách toàn diện về ruộng đất nông nghiệp"], a:0,
-    e:"Về lịch sử, Phục hưng đánh dấu bước chuyển từ thời Trung cổ sang thời cận đại trong lĩnh vực tư tưởng và văn hóa." },
+    q:"Ý nghĩa nổi bật của Văn hóa Phục hưng đối với văn minh Tây Âu là gì?",
+    o:["Củng cố sự thống trị của chế độ phong kiến","Ngăn cản sự phát triển của khoa học","Mở đường cho văn minh Tây Âu phát triển trong những thế kỉ tiếp theo","Chấm dứt hoạt động sáng tạo nghệ thuật"], a:2,
+    e:"Văn hóa Phục hưng giải phóng tư tưởng, thúc đẩy khoa học và nghệ thuật, tạo nền tảng cho văn minh Tây Âu phát triển ở các thế kỉ sau." },
 
   /* ================= ROUND 5 · TRUE OR FALSE (5 câu Đúng/Sai, nhân vật t5.png) =================
-     t:"tf" · a: 0 = Đúng, 1 = Sai */
-  { t:"tf", r:"tf", topic:"KHKT", lv:"easy",
-    q:"Thuyết Nhật tâm của Ni-cô-lai Cô-péc-ních khẳng định Trái Đất quay quanh Mặt Trời.",
-    a:0,
-    e:"Đúng. Thuyết Nhật tâm (hệ Mặt Trời nhật tâm) cho Mặt Trời đứng còn Trái Đất và các hành tinh quay quanh Mặt Trời." },
-  { t:"tf", r:"tf", topic:"YNGHIA", lv:"med",
-    q:"Văn hóa Phục hưng là cuộc đấu tranh của giai cấp phong kiến chống lại giai cấp tư sản.",
-    a:1,
-    e:"Sai. Đây là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống chế độ phong kiến lỗi thời." },
+     t:"tf" · a: 0 = ĐÚNG, 1 = SAI; vị trí nút được xáo trộn mỗi lượt thi */
   { t:"tf", r:"tf", topic:"VHNT", lv:"easy",
-    q:"Nàng Mô-na Li-sa là kiệt tác hội họa của danh họa Lê-ô-na đơ Vanh-xi.",
+    q:"Phong trào Văn hóa Phục hưng ở Tây Âu dựa trên việc phục hưng những thành tựu và giá trị của nền văn minh Hy Lạp – La Mã cổ đại.",
     a:0,
-    e:"Đúng. Lê-ô-na đơ Vanh-xi vừa là danh họa, nhà điêu khắc, nhà khoa học; Nàng Mô-na Li-sa và Bữa tiệc cuối cùng là hai kiệt tác của ông." },
-  { t:"tf", r:"tf", topic:"TUTUONG", lv:"med",
-    q:"Tư tưởng Phục hưng đề cao thần thánh và lấy giáo điều tôn giáo làm trung tâm suy nghĩ.",
+    e:"Đúng. Phục hưng nghĩa là phục hưng các giá trị văn hóa, triết học và nghệ thuật của Hy Lạp – La Mã cổ đại." },
+  { t:"tf", r:"tf", topic:"VHNT", lv:"med",
+    q:"The School of Athens là tác phẩm của Michelangelo.",
     a:1,
-    e:"Sai. Trái lại, chủ nghĩa nhân văn Phục hưng lấy con người làm trung tâm, đề cao quyền tự do và năng lực sáng tạo của con người, phê phán giáo điều Giáo hội." },
-  { t:"tf", r:"tf", topic:"KHKT", lv:"med",
-    q:"Ga-li-lê-ô Ga-li-lê đã chế tạo kính thiên văn, quan sát thực nghiệm và cung cấp bằng chứng ủng hộ thuyết Nhật tâm.",
+    e:"Sai. Tác phẩm này do Raphael thực hiện. Michelangelo nổi tiếng với trần Nhà nguyện Sistine và các tác phẩm điêu khắc David, Pietà." },
+  { t:"tf", r:"tf", topic:"KHKT", lv:"easy",
+    q:"Nicolaus Copernicus gắn liền với thuyết Nhật tâm, trong đó Mặt Trời được đặt ở trung tâm của hệ hành tinh.",
     a:0,
-    e:"Đúng. Những quan sát bằng kính thiên văn của Ga-li-lê-ô (lỗ Mặt Trăng, vệ tinh Sao Mộc…) đã củng cố thuyết của Cô-péc-ních." }
+    e:"Đúng. Thuyết Nhật tâm (heliocentrism) của Copernicus khẳng định Trái Đất và các hành tinh quay quanh Mặt Trời." },
+  { t:"tf", r:"tf", topic:"TUTUONG", lv:"med",
+    q:"Các nhà tư tưởng thời Phục hưng đề cao giá trị con người, quyền tự do cá nhân và tinh thần dân tộc.",
+    a:0,
+    e:"Đúng. Chủ nghĩa nhân văn (humanism) Phục hưng tôn vinh con người, đề cao quyền tự do, năng lực sáng tạo và ý thức dân tộc." },
+  { t:"tf", r:"tf", topic:"YNGHIA", lv:"med",
+    q:"Văn hóa Phục hưng được coi là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống lại chế độ phong kiến lỗi thời.",
+    a:0,
+    e:"Đúng. Đây là cuộc đấu tranh công khai đầu tiên trên lĩnh vực văn hóa, tư tưởng của giai cấp tư sản chống chế độ phong kiến lỗi thời ở Tây Âu." }
 ];
 
 /* ============================================================
@@ -538,15 +539,26 @@ function randomFrom(a){ return a[Math.floor(Math.random()*a.length)]; }
 
 function buildSession(){
   playList = [];
+  /* Mỗi lượt thi (kể cả lần đầu tiên) xáo trộn độc lập bằng Fisher–Yates:
+     - thứ tự câu hỏi trong từng vòng; phần trắc nghiệm luôn trước, phần Đúng/Sai sau
+     - vị trí 4 đáp án A–D của từng câu trắc nghiệm
+     - vị trí hai nút Đúng / Sai; nội dung đáp án đúng luôn được giữ nguyên */
   ROUND_ORDER.forEach(rk => {
-    BANK.filter(q => q.r === rk).forEach(q => {
+    const pool = shuffle(BANK.filter(q => q.r === rk));
+    pool.forEach(q => {
       let display;
       if(q.t === "tf"){
-        /* Đúng/Sai giữ thứ cố định: 0 = Đúng, 1 = Sai; không xáo trộn */
-        display = { options: [{ text:"Đúng" }, { text:"Sai" }], correctIdx: q.a };
+        const order = shuffle([0, 1]); /* 0 = Đúng, 1 = Sai */
+        display = {
+          options: order.map(k => ({ text: (k === 0 ? "Đúng" : "Sai") })),
+          correctIdx: order.indexOf(q.a)
+        };
       } else {
-        const order = shuffle(q.o.map((_,i)=>i));
-        display = { options: order.map(i=>({ text: q.o[i] })), correctIdx: order.indexOf(q.a) };
+        const order = shuffle(q.o.map((_, i) => i));
+        display = {
+          options: order.map(i => ({ text: q.o[i] })),
+          correctIdx: order.indexOf(q.a)
+        };
       }
       playList.push(Object.assign({}, q, display));
     });
@@ -609,12 +621,12 @@ $("btnEnterRound").addEventListener("click", ()=>{ show("screen-quiz"); renderQu
 function buildOptions(q){
   optionsBox.innerHTML = "";
   if(q.t === "tf"){
-    /* riêng phần ĐÚNG / SAI: hai nút lớn, thứ tự cố định Đúng (0) – Sai (1) */
+    /* riêng phần ĐÚNG / SAI: hai nút lớn; vị trí Đúng/Sai đã được xáo trộn, icon theo đúng nội dung nút */
     optionsBox.classList.add("tf-options");
     q.options.forEach((opt, i)=>{
       const b = document.createElement("button");
       b.className = "option tf-btn";
-      const ico = (i === 0) ? SVG_CHECK : SVG_CROSS;
+      const ico = (opt.text === "Đúng") ? SVG_CHECK : SVG_CROSS;
       b.innerHTML = '<span class="tf-ico">' + ico + "</span><span>" + opt.text + '</span><span class="mark"></span>';
       b.addEventListener("click", ()=> choose(i, b));
       optionsBox.appendChild(b);
@@ -735,7 +747,7 @@ function showResult(){
   } else if(acc >= 50){
     rank = "APPRENTICE";
     line = "Nền tảng khá ổn! Tiếp tục luyện tập nhé!";
-    comment = "Bạn đã nắm được phần lớn kiến thức cơ bản. Ôn lại các nhà khoa học (Cô-péc-ních, Ga-li-lê-ô) và tư tưởng Bê-cơn, Đê-các-tơ để tiến xa hơn!";
+    comment = "Bạn đã nắm được phần lớn kiến thức cơ bản. Ôn lại các nhà khoa học (Copernicus, Galileo Galilei) và tư tưởng Francis Bacon, René Descartes để tiến xa hơn!";
     emblem = '<svg viewBox="0 0 64 64" width="84" height="84"><path d="M10 16h18a4 4 0 0 1 4 4v28a4 4 0 0 0-4-4H10z" fill="#5ec8ff"/><path d="M54 16H36a4 4 0 0 0-4 4v28a4 4 0 0 1 4-4h18z" fill="#a5e3ff"/><path d="M32 18v32" stroke="#2b6ea8" stroke-width="2"/></svg>';
   } else {
     rank = "NEWBIE";
